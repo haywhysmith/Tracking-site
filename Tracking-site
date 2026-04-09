@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Express Tracking</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    margin: 0;
+}
+
+.header {
+    background: #4d148c;
+    color: white;
+    padding: 15px;
+    text-align: center;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 600px;
+    margin: 30px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+input, button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+}
+
+button {
+    background: #ff6600;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.status {
+    margin-top: 20px;
+    display: none;
+}
+
+.progress-bar {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.step {
+    text-align: center;
+    font-size: 12px;
+}
+
+.circle {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #ccc;
+    margin: auto;
+}
+
+.active {
+    background: green;
+}
+
+.timeline {
+    margin-top: 20px;
+}
+
+.map {
+    margin-top: 20px;
+    height: 200px;
+    background: url('https://maps.googleapis.com/maps/api/staticmap?center=Lagos&zoom=4&size=600x300') no-repeat center;
+    background-size: cover;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">Express Delivery Tracking</div>
+
+<div class="container">
+    <input type="text" id="code" placeholder="Enter tracking number">
+    <button onclick="track()">Track</button>
+
+    <div class="status" id="statusBox">
+        <h3 id="currentStatus">Status: In Transit</h3>
+
+        <div class="progress-bar">
+            <div class="step">
+                <div class="circle active"></div>
+                Shipped
+            </div>
+            <div class="step">
+                <div class="circle active"></div>
+                In Transit
+            </div>
+            <div class="step">
+                <div class="circle" id="outStep"></div>
+                Out for Delivery
+            </div>
+            <div class="step">
+                <div class="circle" id="deliveredStep"></div>
+                Delivered
+            </div>
+        </div>
+
+        <div class="timeline" id="timeline">
+            <p>✔ Picked up - New York (Apr 5)</p>
+            <p>✔ Arrived London (Apr 6)</p>
+            <p>✔ Departed Paris (Apr 7)</p>
+            <p>🚚 Arrived Lagos (Apr 8)</p>
+        </div>
+
+        <div class="map"></div>
+    </div>
+
+    <p id="error" style="color:red;"></p>
+</div>
+
+<script>
+function track() {
+    const input = document.getElementById("code").value.trim();
+    const valid = "1Z999AA10123456784";
+
+    const statusBox = document.getElementById("statusBox");
+    const error = document.getElementById("error");
+
+    if (input === valid) {
+        statusBox.style.display = "block";
+        error.innerText = "";
+
+        // Simulate progress update
+        setTimeout(() => {
+            document.getElementById("currentStatus").innerText = "Status: Out for Delivery";
+            document.getElementById("outStep").classList.add("active");
+        }, 3000);
+
+        setTimeout(() => {
+            document.getElementById("currentStatus").innerText = "Status: Delivered";
+            document.getElementById("deliveredStep").classList.add("active");
+        }, 6000);
+
+    } else {
+        statusBox.style.display = "none";
+        error.innerText = "Invalid tracking number";
+    }
+}
+</script>
+
+</body>
+</html>
